@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um convite pra você 💌</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💖%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="deco" aria-hidden="true"></div>
+<main>
+  <!-- Tela 1 -->
+  <section id="s1" class="screen active">
+    <h1 id="questionWrap"><span id="question">Você gostaria de sair comigo?</span></h1>
+    <div class="buttons">
+      <button id="yes" class="btn" type="button">Sim</button>
+      <button id="no" class="btn" type="button">Não</button>
+    </div>
+  </section>
+
+  <!-- Tela 2 -->
+  <section id="s2" class="screen">
+    <div class="card">
+      <p class="msg" id="customMsg"></p>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="place">Agora me conta: pra onde você gostaria de ir?</label>
+          <input type="text" id="place" maxlength="120" placeholder="Um café, cinema, sorvete, ver o pôr do sol... você escolhe">
+          <div class="err" id="placeErr" role="alert"></div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Que dia fica bom pra você?</label>
+            <input type="date" id="date">
+          </div>
+          <div class="field">
+            <label for="time">Que horas?</label>
+            <input type="time" id="time">
+          </div>
+        </div>
+        <div class="err" id="dateErr" role="alert"></div>
+
+        <div class="field">
+          <div class="q" id="pickupQ">Quer que eu te busque e te leve em casa?</div>
+          <div class="opts" role="group" aria-labelledby="pickupQ">
+            <button type="button" class="opt" data-v="sim" aria-pressed="false">Sim, por favor 🚗</button>
+            <button type="button" class="opt" data-v="nao" aria-pressed="false">Não precisa, te encontro lá</button>
+          </div>
+        </div>
+        <div class="field" id="pickupWrap" hidden>
+          <label for="hood">Onde te busco? (só o bairro já tá bom)</label>
+          <input type="text" id="hood" maxlength="80">
+        </div>
+
+        <button class="btn submit" type="submit">Confirmar nosso encontro 💌</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tela 3 -->
+  <section id="s3" class="screen">
+    <div class="card">
+      <h1>Pronto, tá marcado! 🎉</h1>
+      <ul class="summary" id="summary"></ul>
+      <p class="lead">Agora é só apertar o botão pra me mandar a confirmação no WhatsApp:</p>
+      <a id="waBtn" class="btn wa" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
