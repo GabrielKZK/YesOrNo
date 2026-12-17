@@ -79,3 +79,21 @@ p.lead { font-weight: 700; margin: 0 0 var(--gap); }
 @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); opacity: .9; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+/* ===== Abertura: buquê de palavras (flor.js) ===== */
+#intro {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #24112a 0%, #09050c 72%);
+  transition: opacity .7s ease, transform .7s ease;
+  /* rede de segurança: se o flor.js não carregar, a abertura some sozinha após 9s */
+  animation: introAway .7s ease 9s forwards;
+}
+#intro canvas { display: block; width: 100%; height: 100%; }
+#intro.leaving { opacity: 0; transform: translateY(-4%); pointer-events: none; }
+#intro.gone { display: none; }
+@keyframes introAway { to { opacity: 0; visibility: hidden; } }
+
+/* enquanto a abertura roda, a pergunta e os botões ficam escondidos */
+body.intro-on #s1 { visibility: hidden; animation: introUnhide .01s 9s forwards; }
+body.intro-on #question { animation: none; }
+@keyframes introUnhide { to { visibility: visible; } }

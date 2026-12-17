@@ -128,9 +128,9 @@
   }
 
   function customMessage(n) {
-    if (n === 0) return "Uau, direto no sim? Gostei da atitude.";
-    if (n <= 5) return "Foi mais fácil do que eu pensava 😏";
-    if (n <= 10) return "Você tentou fugir um pouquinho, mas no fundo já sabia que ia aceitar, né?";
+    if (n === 0) return "Direto no sim? Meu dia acabou de ficar muito melhor.";
+    if (n <= 5) return "Foi rápido, hein? Gostei. Prometo fazer valer a pena.";
+    if (n <= 10) return "Você tentou fugir um pouquinho, mas eu torci tanto que deu certo.";
     if (n <= 20) return "Quase achei que você não queria... quase. Sabia que no fim ia dar sim.";
     if (n < MAX_ATTEMPTS) return "Depois de tanta fuga, você ganhou o título de pessoa mais teimosa que eu conheço. E, sinceramente? Adorei.";
     return "O botão desistiu antes de você. Isso conta como um sim com estilo.";
