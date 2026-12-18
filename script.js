@@ -1,6 +1,6 @@
 (() => {
   // ====== CONFIGURE AQUI ======
-  const WHATSAPP_NUMBER = "5548999999999"; // [SEU NÚMERO COM DDD, ex.: 5548999999999]
+  // O número do WhatsApp NÃO fica no site: está na variável de ambiente WHATSAPP_NUMBER da Vercel (api/confirmar.js).
   // ============================
 
   const MAX_ATTEMPTS = 30;
@@ -201,6 +201,6 @@
       `🕐 Horário: ${d.time || "a gente combina"}`,
       `🚗 Busca: ${d.pickup ? "sim, me busca em casa" + (d.hood ? ` (bairro: ${d.hood})` : "") : "não precisa, te encontro lá"}`,
     ].join("\n");
-    $("waBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    $("waBtn").href = `/api/confirmar?msg=${encodeURIComponent(text)}`; // o servidor redireciona para o wa.me
   }
 })();
