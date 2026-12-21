@@ -9,7 +9,6 @@
 
   let attempts = 0;
   let surrendered = false;
-  let selectedPickup = null;
   let data = null;
 
   // Corações decorativos
@@ -149,14 +148,6 @@
   const t = new Date();
   dateInput.min = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
 
-  document.querySelectorAll(".opt").forEach((b) => {
-    b.addEventListener("click", () => {
-      selectedPickup = selectedPickup === b.dataset.v ? null : b.dataset.v;
-      document.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.v === selectedPickup)));
-      $("pickupWrap").hidden = selectedPickup !== "sim";
-    });
-  });
-
   function formatDate(iso) {
     const [y, m, d] = iso.split("-").map(Number);
     return new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
@@ -177,7 +168,6 @@
     }
     data = {
       place, dateText: formatDate(date), time: $("time").value,
-      pickup: selectedPickup === "sim", hood: $("hood").value.trim(),
     };
     renderSummary();
     show("s3");
@@ -187,9 +177,6 @@
     const d = data;
     const lines = [`📍 Local: ${d.place}`, `📅 Data: ${d.dateText}`];
     if (d.time) lines.push(`🕐 Horário: ${d.time}`);
-    lines.push(d.pickup
-      ? `🚗 Busca: Te busco em casa${d.hood ? " (" + d.hood + ")" : ""}`
-      : "🚗 Busca: A gente se encontra lá");
     const ul = $("summary");
     ul.innerHTML = "";
     lines.forEach((l) => { const li = document.createElement("li"); li.textContent = l; ul.appendChild(li); });
@@ -199,7 +186,6 @@
       `📍 Local: ${d.place}`,
       `📅 Data: ${d.dateText}`,
       `🕐 Horário: ${d.time || "a gente combina"}`,
-      `🚗 Busca: ${d.pickup ? "sim, me busca em casa" + (d.hood ? ` (bairro: ${d.hood})` : "") : "não precisa, te encontro lá"}`,
     ].join("\n");
     $("waBtn").href = `/api/confirmar?msg=${encodeURIComponent(text)}`; // o servidor redireciona para o wa.me
   }
