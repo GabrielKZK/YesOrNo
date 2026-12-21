@@ -99,3 +99,26 @@ p.lead { font-weight: 700; margin: 0 0 var(--gap); }
 body.intro-on #s1 { visibility: hidden; animation: introUnhide .01s 12s forwards; }
 body.intro-on #question { animation: none; }
 @keyframes introUnhide { to { visibility: visible; } }
+/* ===== Mensagem do 15º "Não" (fica na tela da pergunta; some ao aceitar) ===== */
+.giveup {
+  position: fixed; left: 50%; top: 0; z-index: 6; margin: 0;
+  width: min(92vw, 420px); padding: clamp(8px, 1.6dvh, 14px) clamp(12px, 3vw, 20px);
+  text-align: center; font-weight: 800; line-height: 1.3;
+  font-size: clamp(.85rem, min(2.5dvh, 4.2vw), 1.1rem);
+  color: var(--ink); background: rgba(255,255,255,.88); border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(150,90,170,.22);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 14px);
+  transition: opacity .6s ease, transform .6s ease, visibility 0s linear .6s;
+  pointer-events: none; /* nunca atrapalha o clique no Sim/Não */
+}
+.giveup.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .6s ease, transform .6s ease, visibility 0s; }
+
+/* ===== Fogos de artifício (fogos.js): céu atrás do conteúdo, faíscas na frente; nunca recebem toque ===== */
+.fogos-ceu, .fogos-faiscas {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100dvh;
+  display: block; pointer-events: none;
+}
+.fogos-ceu { z-index: 0; opacity: 0; transition: opacity .5s ease; }
+.fogos-ceu.on { opacity: .94; }
+.fogos-ceu.saindo { opacity: 0; transition: opacity .7s ease; }
+.fogos-faiscas { z-index: 40; }

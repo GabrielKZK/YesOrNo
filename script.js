@@ -3,7 +3,8 @@
   // O número do WhatsApp NÃO fica no site: está na variável de ambiente WHATSAPP_NUMBER da Vercel (api/confirmar.js).
   // ============================
 
-  const MAX_ATTEMPTS = 30;
+  const MAX_ATTEMPTS = 15;
+  const GIVE_UP_MSG = "Eu tentei até o fim. Obrigado por ser esse alguém tão especial.";
   const $ = (id) => document.getElementById(id);
   const yes = $("yes"), no = $("no"), question = $("question");
 
@@ -39,10 +40,9 @@
     if (n >= MAX_ATTEMPTS) return "Desisto, é sim";
     if (n <= 2) return "Não";
     if (n <= 5) return "Tem certeza?";
-    if (n <= 9) return "Pensa bem...";
-    if (n <= 14) return "Última chance!";
-    if (n <= 19) return "Tô ficando sem fôlego";
-    if (n <= 24) return "Você é persistente, hein";
+    if (n <= 8) return "Pensa bem...";
+    if (n <= 11) return "Última chance!";
+    if (n <= 13) return "Tô ficando sem fôlego";
     return "Quase desistindo...";
   }
 
@@ -95,10 +95,37 @@
     no.textContent = noLabel(attempts);
     if (attempts >= MAX_ATTEMPTS) {
       surrendered = true; // se rende no lugar, sem fugir
+      showGiveUp();
       return;
     }
     moveNo();
   });
+
+  // Mensagem do último "Não": aparece na tela da pergunta (fora do caminho dos botões) e some ao aceitar
+  const giveUp = $("giveUp");
+  function yesFinalRect() {
+    const r = yes.getBoundingClientRect(), sc = Math.min(1.6, 1 + 0.04 * attempts);
+    const w = yes.offsetWidth * sc, h = yes.offsetHeight * sc, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    return { left: cx - w / 2, right: cx + w / 2, top: cy - h / 2, bottom: cy + h / 2 };
+  }
+  function placeGiveUp() {
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, m = 12;
+    const w = giveUp.offsetWidth, h = giveUp.offsetHeight, left = (vw - w) / 2;
+    const avoid = [yesFinalRect(), no.getBoundingClientRect(), question.getBoundingClientRect()];
+    let top = vh - h - m; // padrão: embaixo; sobe até achar um espaço livre
+    for (let y = vh - h - m; y >= m; y -= 8) {
+      const box = { left, top: y, right: left + w, bottom: y + h };
+      if (!avoid.some((a) => overlaps(box, a, 8))) { top = y; break; }
+    }
+    giveUp.style.top = top + "px";
+  }
+  function showGiveUp() {
+    giveUp.textContent = GIVE_UP_MSG;
+    placeGiveUp();
+    void giveUp.offsetWidth;
+    giveUp.classList.add("show");
+  }
+  window.addEventListener("resize", () => { if (giveUp.classList.contains("show")) placeGiveUp(); });
 
   window.addEventListener("resize", () => {
     if (!no.classList.contains("fled")) return;
@@ -111,7 +138,7 @@
 
   function confetti() {
     const items = ["💖","💗","💕","✨","🎉","💘"];
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 24; i++) { // menos confete: os fogos já fazem a festa
       const c = document.createElement("span");
       c.className = "confetti";
       c.textContent = items[i % items.length];
@@ -128,15 +155,17 @@
 
   function customMessage(n) {
     if (n === 0) return "Direto no sim? Meu dia acabou de ficar muito melhor.";
-    if (n <= 5) return "Foi rápido, hein? Gostei. Prometo fazer valer a pena.";
-    if (n <= 10) return "Você tentou fugir um pouquinho, mas eu torci tanto que deu certo.";
-    if (n <= 20) return "Quase achei que você não queria... quase. Sabia que no fim ia dar sim.";
+    if (n <= 3) return "Foi rápido, hein? Gostei. Prometo fazer valer a pena.";
+    if (n <= 6) return "Você tentou fugir um pouquinho, mas eu torci tanto que deu certo.";
+    if (n <= 10) return "Quase achei que você não queria... quase. Sabia que no fim ia dar sim.";
     if (n < MAX_ATTEMPTS) return "Depois de tanta fuga, você ganhou o título de pessoa mais teimosa que eu conheço. E, sinceramente? Adorei.";
     return "O botão desistiu antes de você. Isso conta como um sim com estilo.";
   }
 
   function accept() {
+    giveUp.classList.remove("show"); // a mensagem do último "Não" não repete no formulário
     confetti();
+    try { if (window.Fogos) window.Fogos.iniciar(); } catch (err) { console.warn("Fogos desativados:", err); }
     $("customMsg").textContent = customMessage(attempts);
     no.style.visibility = "hidden";
     setTimeout(() => show("s2"), 700);
