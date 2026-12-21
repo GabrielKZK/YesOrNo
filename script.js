@@ -95,37 +95,12 @@
     no.textContent = noLabel(attempts);
     if (attempts >= MAX_ATTEMPTS) {
       surrendered = true; // se rende no lugar, sem fugir
-      showGiveUp();
+      $("giveUpMsg").textContent = GIVE_UP_MSG;
+      show("s4");
       return;
     }
     moveNo();
   });
-
-  // Mensagem do último "Não": aparece na tela da pergunta (fora do caminho dos botões) e some ao aceitar
-  const giveUp = $("giveUp");
-  function yesFinalRect() {
-    const r = yes.getBoundingClientRect(), sc = Math.min(1.6, 1 + 0.04 * attempts);
-    const w = yes.offsetWidth * sc, h = yes.offsetHeight * sc, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    return { left: cx - w / 2, right: cx + w / 2, top: cy - h / 2, bottom: cy + h / 2 };
-  }
-  function placeGiveUp() {
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight, m = 12;
-    const w = giveUp.offsetWidth, h = giveUp.offsetHeight, left = (vw - w) / 2;
-    const avoid = [yesFinalRect(), no.getBoundingClientRect(), question.getBoundingClientRect()];
-    let top = vh - h - m; // padrão: embaixo; sobe até achar um espaço livre
-    for (let y = vh - h - m; y >= m; y -= 8) {
-      const box = { left, top: y, right: left + w, bottom: y + h };
-      if (!avoid.some((a) => overlaps(box, a, 8))) { top = y; break; }
-    }
-    giveUp.style.top = top + "px";
-  }
-  function showGiveUp() {
-    giveUp.textContent = GIVE_UP_MSG;
-    placeGiveUp();
-    void giveUp.offsetWidth;
-    giveUp.classList.add("show");
-  }
-  window.addEventListener("resize", () => { if (giveUp.classList.contains("show")) placeGiveUp(); });
 
   window.addEventListener("resize", () => {
     if (!no.classList.contains("fled")) return;
@@ -134,7 +109,17 @@
     no.style.left = x + "px"; no.style.top = y + "px";
   });
 
+  // "Eu te amo" em vários idiomas (amo.js), mostrado na tela do 15º Não depois da mensagem
+  (window.AMO_LISTA || []).forEach(([lang, frase]) => {
+    const li = document.createElement("li");
+    const b = document.createElement("b"), sp = document.createElement("span");
+    b.textContent = lang; sp.textContent = frase;
+    li.append(b, sp);
+    $("amoLista").appendChild(li);
+  });
+
   yes.addEventListener("click", accept);
+  $("yes2").addEventListener("click", accept);
 
   function confetti() {
     const items = ["💖","💗","💕","✨","🎉","💘"];
@@ -163,7 +148,6 @@
   }
 
   function accept() {
-    giveUp.classList.remove("show"); // a mensagem do último "Não" não repete no formulário
     confetti();
     try { if (window.Fogos) window.Fogos.iniciar(); } catch (err) { console.warn("Fogos desativados:", err); }
     $("customMsg").textContent = customMessage(attempts);
